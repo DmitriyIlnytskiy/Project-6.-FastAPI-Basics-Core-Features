@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Recipes - List{% endblock %}
+{% block content %}
+<h1>Recipes</h1>
+
+{% if recipes %}
+  <ul>
+    {% for r in recipes %}
+      <li>
+        <strong>{{ r.title }}</strong> — rating: {{ r.rating }} — servings: {{ r.servings }}
+        <a href="{{ url_for('recipe_detail_html', recipe_id=r.id) }}">details</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No active recipes found.</p>
+{% endif %}
+{% endblock %}

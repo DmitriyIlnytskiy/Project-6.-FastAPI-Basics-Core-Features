@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+<h1>{{ recipe.title }}</h1>
+<p><strong>Rating:</strong> {{ recipe.rating }}</p>
+<p><strong>Servings:</strong> {{ recipe.servings }}</p>
+{% if recipe.description %}
+  <p><strong>Description:</strong> {{ recipe.description }}</p>
+{% else %}
+  <p><em>No description provided.</em></p>
+{% endif %}
+<a href="{{ url_for('recipes_list_html') }}">Back to list</a>
+{% endblock %}
